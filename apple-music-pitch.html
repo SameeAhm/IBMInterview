@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Apple Music — Product Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ VIEWPORT BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #fff;
+  background: #08060d;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+  position: relative;
+  z-index: 2;
+}
+
+:root {
+  --title-size: clamp(1.75rem, 6vw, 5.5rem);
+  --h2-size: clamp(1.25rem, 3.5vw, 2.75rem);
+  --h3-size: clamp(1rem, 2.2vw, 1.6rem);
+  --body-size: clamp(0.8rem, 1.3vw, 1.05rem);
+  --small-size: clamp(0.65rem, 0.95vw, 0.85rem);
+  --slide-padding: clamp(1.25rem, 4vw, 4.5rem);
+  --content-gap: clamp(0.6rem, 2vw, 1.75rem);
+
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-strong: rgba(255, 255, 255, 0.13);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.35),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --radius-lg: clamp(18px, 2vw, 28px);
+  --radius-md: clamp(12px, 1.4vw, 18px);
+}
+
+/* ============ BACKGROUND ATMOSPHERE ============ */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after,
+.aurora span {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.85;
+  will-change: transform;
+}
+.aurora::before {
+  width: 55vw; height: 55vw;
+  top: -15vw; left: -10vw;
+  background: var(--orb-1, #ff2d55);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.aurora::after {
+  width: 50vw; height: 50vw;
+  bottom: -18vw; right: -12vw;
+  background: var(--orb-2, #fa233b);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.aurora span {
+  width: 38vw; height: 38vw;
+  top: 30vh; left: 35vw;
+  background: var(--orb-3, #ff6b9d);
+  opacity: 0.6;
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: translate(8vw, 6vh) scale(1.1); } }
+@keyframes drift2 { to { transform: translate(-6vw, -4vh) scale(0.95); } }
+@keyframes drift3 { to { transform: translate(-4vw, 8vh) scale(1.15); } }
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* Per-slide palettes */
+.s1 { --orb-1: #ff2d55; --orb-2: #ff6b3d; --orb-3: #ff5e8a; }
+.s2 { --orb-1: #5856d6; --orb-2: #ff2d55; --orb-3: #af52de; }
+.s3 { --orb-1: #fa233b; --orb-2: #fb5c74; --orb-3: #ff7eb6; }
+.s4 { --orb-1: #bf5af2; --orb-2: #ff2d55; --orb-3: #5e5ce6; }
+.s5 { --orb-1: #30d158; --orb-2: #00c7be; --orb-3: #007aff; }
+.s6 { --orb-1: #ff9f0a; --orb-2: #ff375f; --orb-3: #ffd60a; }
+.s7 { --orb-1: #af52de; --orb-2: #5e5ce6; --orb-3: #ff2d55; }
+.s8 { --orb-1: #0a84ff; --orb-2: #5e5ce6; --orb-3: #ff2d55; }
+.s9 { --orb-1: #ff453a; --orb-2: #ffb340; --orb-3: #ff375f; }
+.s10 { --orb-1: #ff375f; --orb-2: #ff9f0a; --orb-3: #ff2d55; }
+
+/* ============ GLASS PRIMITIVES ============ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(40px) saturate(1.6);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.4em 0.9em;
+  font-size: var(--small-size);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.9);
+  width: fit-content;
+}
+.chip .dot {
+  width: 0.5em; height: 0.5em;
+  border-radius: 50%;
+  background: #ff2d55;
+  box-shadow: 0 0 8px #ff2d55;
+}
+
+/* ============ APPLE MUSIC LOGO MARK ============ */
+.am-mark {
+  width: clamp(56px, 5.5vw, 88px);
+  height: clamp(56px, 5.5vw, 88px);
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(255, 45, 85, 0.45));
+}
+.am-mark svg { width: 100%; height: 100%; display: block; }
+
+/* ============ TYPOGRAPHY ============ */
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+h1 { font-size: var(--title-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); font-weight: 600; }
+p { font-size: var(--body-size); line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+.serif { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+.gradient-text {
+  background: linear-gradient(120deg, #fff 0%, #ff9bb3 50%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============ LAYOUTS ============ */
+.title-slide .slide-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: center;
+  justify-content: initial;
+}
+.title-text { display: flex; flex-direction: column; gap: var(--content-gap); }
+.title-text .brandline { display: flex; align-items: center; gap: 0.85em; }
+.title-text .brandline .wordmark {
+  font-size: var(--h3-size);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.title-text h1 { max-width: 14ch; }
+.title-visual { display: flex; align-items: center; justify-content: center; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  height: 100%;
+}
+.col-text { display: flex; flex-direction: column; gap: var(--content-gap); }
+.col-text h2 { max-width: 16ch; }
+.col-text p { max-width: 50ch; }
+
+/* phone frame (mobile screenshot placeholder) */
+.phone-frame {
+  width: 100%;
+  max-width: min(26vw, 320px);
+  aspect-ratio: 9 / 19.5;
+  margin: 0 auto;
+  border-radius: clamp(28px, 3vw, 44px);
+  padding: clamp(8px, 0.7vw, 12px);
+  background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+.phone-screen {
+  width: 100%; height: 100%;
+  border-radius: clamp(22px, 2.4vw, 36px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+    rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5em;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: var(--small-size);
+  text-align: center;
+  padding: 1em;
+  overflow: hidden;
+}
+.phone-screen .ph-icon {
+  width: clamp(28px, 3vw, 42px);
+  height: clamp(28px, 3vw, 42px);
+  border-radius: 8px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.4);
+  display: grid; place-items: center;
+  font-size: 1.2em;
+}
+.phone-screen code {
+  font-family: 'Inter', monospace;
+  font-size: var(--small-size);
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255,255,255,0.08);
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+}
+
+/* desktop / laptop frame (wider screenshot) */
+.desktop-frame {
+  width: 100%;
+  max-width: min(72vw, 1100px);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  border-radius: clamp(12px, 1.4vw, 20px);
+  padding: clamp(6px, 0.6vw, 12px);
+  background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+.desktop-frame::before {
+  /* traffic lights */
+  content: "";
+  position: absolute;
+  top: clamp(8px, 0.9vw, 14px); left: clamp(12px, 1.2vw, 18px);
+  width: clamp(28px, 3vw, 44px); height: 8px;
+  background-image: radial-gradient(circle 4px at 4px center, #ff5f57 100%, transparent 0),
+                    radial-gradient(circle 4px at 14px center, #febc2e 100%, transparent 0),
+                    radial-gradient(circle 4px at 24px center, #28c840 100%, transparent 0);
+  z-index: 2;
+}
+.desktop-screen {
+  width: 100%; height: 100%;
+  border-radius: calc(clamp(12px, 1.4vw, 20px) - 6px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)),
+    rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.5em;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: var(--small-size);
+  text-align: center;
+  padding: 1em;
+}
+
+/* Feature grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.feature-card {
+  padding: clamp(1rem, 1.8vw, 1.6rem);
+  display: flex; flex-direction: column; gap: 0.5em;
+  min-height: clamp(140px, 22vh, 220px);
+}
+.feature-card .num {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.6);
+}
+.feature-card h3 { font-size: var(--h3-size); }
+.feature-card p { font-size: var(--small-size); line-height: 1.45; }
+
+/* Comparison table */
+.compare-table table { table-layout: fixed; }
+.compare-table thead th:first-child { width: 30%; }
+.compare-table th, .compare-table td {
+  padding: clamp(0.5rem, 1vw, 0.85rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+}
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody td { font-size: var(--small-size); }
+.compare-table tbody td:first-child { opacity: 0.85; }
+.compare-table tbody td:not(:first-child) { text-align: center; }
+.compare-table .apple-col {
+  background: rgba(255, 45, 85, 0.14);
+  border-left: 1px solid rgba(255, 155, 179, 0.2);
+  border-right: 1px solid rgba(255, 155, 179, 0.2);
+}
+.compare-table thead th.apple-col {
+  background: rgba(255, 45, 85, 0.22);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.compare-table tbody tr:last-child td.apple-col {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+.compare-table .yes { color: #ffd6e0; font-weight: 500; }
+.compare-table .yes-dim { color: rgba(255, 255, 255, 0.78); }
+.compare-table .partial { color: rgba(255, 200, 130, 0.85); }
+.compare-table .no { color: rgba(255, 255, 255, 0.35); }
+.compare-table .neutral { color: rgba(255, 255, 255, 0.7); }
+
+/* Pricing grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+}
+.price-card {
+  padding: clamp(1.2rem, 2vw, 2rem);
+  display: flex; flex-direction: column; gap: 0.7em;
+}
+.price-card.featured {
+  background: rgba(255, 45, 85, 0.18);
+  border-color: rgba(255, 155, 179, 0.45);
+}
+.price-card .name { font-size: var(--small-size); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+.price-card .price { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; }
+.price-card .price small { font-size: 0.4em; opacity: 0.6; font-weight: 400; margin-left: 0.3em; }
+.price-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.35em; font-size: var(--small-size); opacity: 0.85; }
+.price-card ul li::before { content: "✓"; margin-right: 0.5em; color: #ff9bb3; }
+
+/* AI slide chip-list */
+.ai-list {
+  display: flex; flex-direction: column; gap: 0.6em;
+  list-style: none;
+}
+.ai-list li {
+  display: flex; align-items: flex-start; gap: 0.75em;
+  font-size: var(--body-size);
+}
+.ai-list li strong { color: #ff9bb3; font-weight: 600; }
+.ai-list .marker {
+  flex-shrink: 0;
+  width: 1.6em; height: 1.6em;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255, 155, 179, 0.3), rgba(255, 45, 85, 0.2));
+  border: 1px solid rgba(255, 155, 179, 0.4);
+  display: grid; place-items: center;
+  font-size: 0.8em;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  margin-top: 0.1em;
+}
+
+/* Cross-platform device row */
+.device-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  flex-wrap: wrap;
+}
+.device-pill {
+  padding: 0.5em 1em;
+  font-size: var(--small-size);
+  font-weight: 500;
+}
+
+/* Quote */
+.quote-slide blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.4rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  font-style: italic;
+  max-width: 22ch;
+  letter-spacing: -0.01em;
+}
+.quote-slide cite {
+  font-style: normal;
+  font-size: var(--body-size);
+  opacity: 0.7;
+  margin-top: 1.5em;
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============ HEADER / FOOTER ============ */
+.slide-header {
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 2rem);
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--small-size);
+  opacity: 0.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.slide-footer {
+  position: absolute;
+  bottom: clamp(1rem, 2vw, 1.5rem);
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--small-size);
+  opacity: 0.6;
+}
+
+/* ============ NAV ============ */
+.nav-dots {
+  position: fixed;
+  right: clamp(1rem, 2vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.nav-dots button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+.nav-dots button.active {
+  background: #fff;
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+.nav-dots button:hover { background: rgba(255, 255, 255, 0.7); }
+
+.progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff2d55, #ff9bb3);
+  z-index: 100;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 12px #ff2d55;
+}
+
+/* ============ REVEAL ANIMATIONS ============ */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+.reveal-delay-4 { transition-delay: 0.46s; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-height: 760px) {
+  :root { --slide-padding: clamp(0.9rem, 3vw, 2.25rem); --content-gap: clamp(0.5rem, 1.5vw, 1rem); }
+  .feature-card { min-height: 0; }
+}
+@media (max-height: 600px) {
+  :root { --title-size: clamp(1.4rem, 5vw, 3rem); }
+  .nav-dots { display: none; }
+}
+@media (max-width: 768px) {
+  .two-col, .feature-grid, .pricing-grid, .title-slide .slide-content { grid-template-columns: 1fr; }
+  .phone-frame { max-width: 45vw; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+  html { scroll-behavior: auto; }
+  .aurora::before, .aurora::after, .aurora span { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1: TITLE ============ -->
+<section class="slide title-slide s1" data-slide="1">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header">
+  </header>
+  <div class="slide-content">
+    <div class="title-text">
+      <div class="brandline reveal">
+        <div class="am-mark" aria-label="Apple Music">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 361" aria-hidden="true">
+            <defs>
+              <linearGradient id="amGrad" gradientUnits="userSpaceOnUse" x1="180" y1="358.6" x2="180" y2="7.76">
+                <stop offset="0" stop-color="#FA233B"/>
+                <stop offset="1" stop-color="#FB5C74"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#amGrad)" fill-rule="evenodd" clip-rule="evenodd" d="M360,112.61c0-4.3,0-8.6-0.02-12.9c-0.02-3.62-0.06-7.24-0.16-10.86c-0.21-7.89-0.68-15.84-2.08-23.64c-1.42-7.92-3.75-15.29-7.41-22.49c-3.6-7.07-8.3-13.53-13.91-19.14c-5.61-5.61-12.08-10.31-19.15-13.91c-7.19-3.66-14.56-5.98-22.47-7.41c-7.8-1.4-15.76-1.87-23.65-2.08c-3.62-0.1-7.24-0.14-10.86-0.16C255.99,0,251.69,0,247.39,0H112.61c-4.3,0-8.6,0-12.9,0.02c-3.62,0.02-7.24,0.06-10.86,0.16C80.96,0.4,73,0.86,65.2,2.27c-7.92,1.42-15.28,3.75-22.47,7.41c-7.07,3.6-13.54,8.3-19.15,13.91c-5.61,5.61-10.31,12.07-13.91,19.14c-3.66,7.2-5.99,14.57-7.41,22.49c-1.4,7.8-1.87,15.76-2.08,23.64c-0.1,3.62-0.14,7.24-0.16,10.86C0,104.01,0,108.31,0,112.61v134.77c0,4.3,0,8.6,0.02,12.9c0.02,3.62,0.06,7.24,0.16,10.86c0.21,7.89,0.68,15.84,2.08,23.64c1.42,7.92,3.75,15.29,7.41,22.49c3.6,7.07,8.3,13.53,13.91,19.14c5.61,5.61,12.08,10.31,19.15,13.91c7.19,3.66,14.56,5.98,22.47,7.41c7.8,1.4,15.76,1.87,23.65,2.08c3.62,0.1,7.24,0.14,10.86,0.16c4.3,0.03,8.6,0.02,12.9,0.02h134.77c4.3,0,8.6,0,12.9-0.02c3.62-0.02,7.24-0.06,10.86-0.16c7.89-0.21,15.85-0.68,23.65-2.08c7.92-1.42,15.28-3.75,22.47-7.41c7.07-3.6,13.54-8.3,19.15-13.91c5.61-5.61,10.31-12.07,13.91-19.14c3.66-7.2,5.99-14.57,7.41-22.49c1.4-7.8,1.87-15.76,2.08-23.64c0.1-3.62,0.14-7.24,0.16-10.86c0.03-4.3,0.02-8.6,0.02-12.9V112.61z"/>
+            <path fill="#fff" fill-rule="evenodd" clip-rule="evenodd" d="M254.5,55c-0.87,0.08-8.6,1.45-9.53,1.64l-107,21.59l-0.04,0.01c-2.79,0.59-4.98,1.58-6.67,3c-2.04,1.71-3.17,4.13-3.6,6.95c-0.09,0.6-0.24,1.82-0.24,3.62c0,0,0,109.32,0,133.92c0,3.13-0.25,6.17-2.37,8.76c-2.12,2.59-4.74,3.37-7.81,3.99c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51c-5.89,6.17-8.28,14.54-7.46,22.38c0.7,6.69,3.71,13.09,8.88,17.82c3.49,3.2,7.85,5.63,12.99,6.66c5.33,1.07,11.01,0.7,19.31-0.98c4.42-0.89,8.56-2.28,12.5-4.61c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1.19-8.7,1.19-13.26l0-116.15c0-6.22,1.76-7.86,6.78-9.08c0,0,88.94-17.94,93.09-18.75c5.79-1.11,8.52,0.54,8.52,6.61l0,79.29c0,3.14-0.03,6.32-2.17,8.92c-2.12,2.59-4.74,3.37-7.81,3.99c-2.33,0.47-4.66,0.94-6.99,1.41c-8.84,1.78-14.59,2.99-19.8,5.01c-4.98,1.93-8.71,4.39-11.68,7.51c-5.89,6.17-8.49,14.54-7.67,22.38c0.7,6.69,3.92,13.09,9.09,17.82c3.49,3.2,7.85,5.56,12.99,6.6c5.33,1.07,11.01,0.69,19.31-0.98c4.42-0.89,8.56-2.22,12.5-4.55c3.9-2.3,7.24-5.37,9.85-9.11c2.62-3.75,4.31-7.92,5.24-12.35c0.96-4.57,1-8.7,1-13.26V64.46C263.54,58.3,260.29,54.5,254.5,55z"/>
+          </svg>
+        </div>
+        <span class="wordmark">Apple Music</span>
+      </div>
+      <h1 class="reveal reveal-delay-1">Why <span class="serif gradient-text">Apple Music?</span></h1>
+      <p class="reveal reveal-delay-2" style="max-width: 44ch; font-size: var(--h3-size); opacity: 0.85;">
+        The features, the catalog, the AI, and how it works across every device you own.
+      </p>
+    </div>
+    <div class="title-visual reveal reveal-delay-3">
+      <div class="phone-frame" style="max-width: min(30vw, 360px);">
+        <img src="assets/home.jpg" alt="Apple Music home screen"
+             style="width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.4vw, 36px); display: block;">
+      </div>
+    </div>
+  </div>
+  <footer class="slide-footer">
+    <span>01 / 10</span>
+  </footer>
+</section>
+
+<!-- ============ SLIDE 2: WHAT IT IS ============ -->
+<section class="slide s2" data-slide="2">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>02</span></header>
+  <div class="slide-content" style="align-items: center; text-align: center; gap: var(--content-gap);">
+    <div class="chip reveal"><span class="dot"></span> What is Apple Music?</div>
+    <h2 class="reveal reveal-delay-1" style="max-width: 22ch; font-size: clamp(1.6rem, 5vw, 4rem);">
+      A music service built into <span class="serif gradient-text">every Apple device.</span>
+    </h2>
+    <p class="reveal reveal-delay-2" style="max-width: 60ch; font-size: var(--h3-size);">
+      Stream over 100 million songs, share with your friends,
+      and let the app learn your taste. All from one app that ships with iPhone, iPad, Mac, Watch, and Apple TV.
+    </p>
+    <div class="reveal reveal-delay-3" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem;">
+      <span class="chip">Streaming</span>
+      <span class="chip">Personal library</span>
+      <span class="chip">Live radio</span>
+      <span class="chip">Lyrics + Sing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: LIBRARY ============ -->
+<section class="slide s3" data-slide="3">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>03</span></header>
+  <div class="slide-content">
+    <div class="two-col">
+      <div class="col-text">
+        <div class="chip reveal"><span class="dot"></span> Your library</div>
+        <h2 class="reveal reveal-delay-1">Everything you love, <span class="serif">in one place.</span></h2>
+        <p class="reveal reveal-delay-2">
+          You can find your music in the Library tab. Synced to every Apple device you own using your iCloud account. 
+        </p>
+        <ul class="reveal reveal-delay-3" style="list-style: none; display: flex; flex-direction: column; gap: 0.5em; opacity: 0.85; font-size: var(--small-size);">
+          <li>— Sort by artist, album, song, or genre</li>
+          <li>— Download for offline listening</li>
+          <li>— Build smart playlists and folders</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="phone-frame">
+          <img src="assets/library.jpg" alt="Apple Music Library tab screenshot"
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.4vw, 36px); display: block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SLIDE 5: LOSSLESS AUDIO ============ -->
+<section class="slide s5" data-slide="5">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>04</span></header>
+  <div class="slide-content">
+    <div class="two-col">
+      <div class="col-text">
+        <div class="chip reveal"><span class="dot"></span> Lossless audio</div>
+        <h2 class="reveal reveal-delay-1">Listen to your music <span class="serif">like the artist intended.</span></h2>
+        <p class="reveal reveal-delay-2">
+          Apple Music delivers true lossless audio.
+          The entire catalog of 100 million songs is available in up to 24-bit / 192kHz Hi-Res Lossless.
+        </p>
+        <p class="reveal reveal-delay-3" style="opacity: 0.75; font-size: var(--small-size);">
+          For comparison, Spotify still streams a compressed audio file even at highest quality settings.
+        </p>
+      </div>
+      <div class="glass-strong reveal reveal-delay-2" style="padding: clamp(1.25rem, 2.2vw, 2rem); display: flex; flex-direction: column; gap: clamp(0.8rem, 1.5vw, 1.25rem);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: var(--small-size); opacity: 0.7; text-transform: uppercase; letter-spacing: 0.08em;">
+          <span>Audio quality</span>
+          <span>per stream</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.4em;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <strong style="font-size: var(--body-size);">Apple Music</strong>
+            <span class="serif" style="font-size: clamp(1.4rem, 2.4vw, 2rem); color: #fff;">24-bit / 192 kHz</span>
+          </div>
+          <div style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;">
+            <div style="width: 100%; height: 100%; background: linear-gradient(90deg, #ff2d55, #ff9bb3); border-radius: inherit;"></div>
+          </div>
+          <span style="font-size: var(--small-size); opacity: 0.7;">ALAC lossless · ~9,216 kbps</span>
+        </div>
+        <div style="height: 1px; background: rgba(255,255,255,0.12);"></div>
+        <div style="display: flex; flex-direction: column; gap: 0.4em;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <strong style="font-size: var(--body-size); opacity: 0.8;">Spotify Premium</strong>
+            <span style="font-size: clamp(1.1rem, 2vw, 1.5rem); opacity: 0.7;">320 kbps</span>
+          </div>
+          <div style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;">
+            <div style="width: 3.5%; height: 100%; background: rgba(255,255,255,0.5); border-radius: inherit;"></div>
+          </div>
+          <span style="font-size: var(--small-size); opacity: 0.55;">Ogg Vorbis, lossy compression</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: SING / LYRICS ============ -->
+<section class="slide s6" data-slide="6">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>05</span></header>
+  <div class="slide-content">
+    <div class="two-col">
+      <div class="col-text">
+        <div class="chip reveal"><span class="dot"></span> Apple Music Sing</div>
+        <h2 class="reveal reveal-delay-1">Lyrics that sing <span class="serif"> with you.</span></h2>
+        <p class="reveal reveal-delay-2">
+          Words scroll in perfect sync with the song. Switching to Sing mode, you can turn the lead vocal down to karaoke, sing background,
+          or duet with the original.
+        </p>
+        <p class="reveal reveal-delay-3" style="opacity: 0.7; font-size: var(--small-size);">
+          Translations and pronunciation guides cover hundreds of thousands of songs across 50+ languages.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="phone-frame">
+          <img src="assets/lyrics.jpg" alt="Apple Music lyrics / Sing mode screenshot"
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.4vw, 36px); display: block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7: AI / REPLAY ============ -->
+<section class="slide s7" data-slide="7">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>07</span></header>
+  <div class="slide-content">
+    <div class="two-col" style="grid-template-columns: 0.95fr 1.05fr;">
+      <div class="reveal reveal-delay-1" style="order: 1;">
+        <div class="phone-frame">
+          <img src="assets/replay.jpg" alt="Apple Music synced lyrics — an ML-powered feature"
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.4vw, 36px); display: block;">
+        </div>
+      </div>
+      <div class="col-text" style="order: 2;">
+        <div class="chip reveal"><span class="dot"></span> AI under the hood</div>
+        <h2 class="reveal reveal-delay-1">It learns from <span class="serif">what you play.</span></h2>
+        <ul class="ai-list reveal reveal-delay-2">
+          <li>
+            <span class="marker">a</span>
+            <span><strong>Replay</strong> machine learning aggregates your full listening history
+              into a personalized top 100, refreshed every week. Monthly breakdowns show your top songs,
+              artists, albums, and total listening time. At the end of the year you get a full year review.</span>
+          </li>
+          <li>
+            <span class="marker">b</span>
+            <span><strong>Time-synced lyrics &amp; translations</strong> every word, mapped to the
+              exact millisecond of the recording, across 50+ languages.</span>
+          </li>
+          <li>
+            <span class="marker">c</span>
+            <span><strong>Personalized recommendations</strong> Listen Now and your Discovery Station
+              are tuned by what you save, skip, and replay.</span>
+          </li>
+          <li>
+            <span class="marker">d</span>
+            <span><strong>Share with friends</strong> follow friends to see what they're playing,
+              build collaborative playlists, send any song straight to Messages, or listen together
+              live over SharePlay on FaceTime.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: CROSS-PLATFORM (DESKTOP HERO) ============ -->
+<section class="slide s8" data-slide="8">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>06</span></header>
+  <div class="slide-content" style="gap: var(--content-gap); justify-content: center; align-items: center; text-align: center;">
+    <div style="display: flex; flex-direction: column; gap: 0.4em; align-items: center;">
+      <div class="chip reveal"><span class="dot"></span> Cross-platform</div>
+      <h2 class="reveal reveal-delay-1" style="max-width: 22ch;">One library. <span class="serif">Every device.</span></h2>
+      <p class="reveal reveal-delay-2" style="max-width: 56ch; opacity: 0.85;">
+        Apple Music ships on iPhone, iPad, Mac, Watch, Apple TV, HomePod, CarPlay, and runs on Windows (Windows Store),
+        and the web.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-3" style="width: 100%; display: flex; justify-content: center;">
+      <div class="desktop-frame">
+        <img src="assets/desktop.png" alt="Apple Music desktop app screenshot"
+             style="width: 100%; height: 100%; object-fit: cover; border-radius: calc(clamp(12px, 1.4vw, 20px) - 6px); display: block;">
+      </div>
+    </div>
+    <div class="device-row reveal reveal-delay-4">
+      <span class="chip glass device-pill">iPhone</span>
+      <span class="chip glass device-pill">iPad</span>
+      <span class="chip glass device-pill">Mac</span>
+      <span class="chip glass device-pill">Apple Watch</span>
+      <span class="chip glass device-pill">Windows</span>
+      <span class="chip glass device-pill">Web</span>
+      <span class="chip glass device-pill">CarPlay</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8.5: COMPARISON ============ -->
+<section class="slide s4" data-slide="9">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>09</span></header>
+  <div class="slide-content" style="gap: var(--content-gap);">
+    <div style="display: flex; flex-direction: column; gap: 0.4em;">
+      <div class="chip reveal"><span class="dot"></span> How it stacks up</div>
+      <h2 class="reveal reveal-delay-1">Where Apple Music <span class="serif">pulls ahead.</span></h2>
+    </div>
+    <div class="glass-strong reveal reveal-delay-2 compare-table" style="padding: clamp(0.5rem, 1vw, 1rem); overflow: hidden;">
+      <table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--small-size); color: rgba(255,255,255,0.9);">
+        <thead>
+          <tr style="text-align: left;">
+            <th style="padding: clamp(0.5rem, 1vw, 0.85rem); font-weight: 500; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.06em;">Feature</th>
+            <th class="apple-col" style="padding: clamp(0.5rem, 1vw, 0.85rem); text-align: center; font-weight: 600;">Apple Music</th>
+            <th style="padding: clamp(0.5rem, 1vw, 0.85rem); text-align: center; font-weight: 500; opacity: 0.75;">Spotify</th>
+            <th style="padding: clamp(0.5rem, 1vw, 0.85rem); text-align: center; font-weight: 500; opacity: 0.75;">YouTube Music</th>
+            <th style="padding: clamp(0.5rem, 1vw, 0.85rem); text-align: center; font-weight: 500; opacity: 0.75;">Amazon Music</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lossless · Hi-Res (24-bit / 192 kHz)</td>
+            <td class="apple-col yes">✓ Included</td>
+            <td class="no">✗</td>
+            <td class="no">✗</td>
+            <td class="yes-dim">✓ Unlimited tier</td>
+          </tr>
+          <tr>
+            <td>Spatial Audio · Dolby Atmos</td>
+            <td class="apple-col yes">✓</td>
+            <td class="no">✗</td>
+            <td class="no">✗</td>
+            <td class="yes-dim">✓</td>
+          </tr>
+          <tr>
+            <td>Time-synced lyrics &amp; translations</td>
+            <td class="apple-col yes">✓ Full + 50+ languages</td>
+            <td class="partial">Partial</td>
+            <td class="partial">Partial</td>
+            <td class="no">✗</td>
+          </tr>
+          <tr>
+            <td>Upload your own music library</td>
+            <td class="apple-col yes">✓ iCloud Music Library</td>
+            <td class="partial">Local files only</td>
+            <td class="yes-dim">✓ (up to 100k)</td>
+            <td class="no">✗</td>
+          </tr>
+          <tr>
+            <td>Bundled with other services</td>
+            <td class="apple-col yes">✓ Apple One</td>
+            <td class="no">✗</td>
+            <td class="yes-dim">✓ YouTube Premium</td>
+            <td class="yes-dim">✓ Prime</td>
+          </tr>
+          <tr>
+            <td>Individual plan</td>
+            <td class="apple-col yes">$10.99 / mo</td>
+            <td class="neutral">$11.99 / mo</td>
+            <td class="neutral">$10.99 / mo</td>
+            <td class="neutral">$10.99 / mo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal reveal-delay-3" style="opacity: 0.65; font-size: var(--small-size); text-align: center;">
+      Only Apple Music ships lossless, spatial, synced lyrics, personal library, and a service bundle at one base price.
+    </p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: PRICING ============ -->
+<section class="slide s9" data-slide="10">
+  <div class="aurora"><span></span></div>
+  <header class="slide-header"><span>08</span></header>
+  <div class="slide-content" style="gap: var(--content-gap);">
+    <div class="two-col" style="grid-template-columns: 1.3fr 1fr; align-items: stretch;">
+      <div style="display: flex; flex-direction: column; gap: var(--content-gap); min-width: 0;">
+        <div style="display: flex; flex-direction: column; gap: 0.4em;">
+          <h2 class="reveal reveal-delay-1">Three ways to <span class="serif">subscribe.</span></h2>
+        </div>
+        <div class="pricing-grid">
+          <div class="glass price-card reveal reveal-delay-1">
+            <span class="name">Student</span>
+            <span class="price">$5.99<small>/mo</small></span>
+            <ul>
+              <li>Full catalog</li>
+              <li>Lossless + Spatial Audio</li>
+              <li>Apple TV+ included</li>
+            </ul>
+          </div>
+          <div class="glass-strong price-card featured reveal reveal-delay-2">
+            <span class="name">Individual · Most popular</span>
+            <span class="price">$10.99<small>/mo</small></span>
+            <ul>
+              <li>Full catalog, all devices</li>
+              <li>Offline + CarPlay</li>
+              <li>Personal recommendations</li>
+            </ul>
+          </div>
+          <div class="glass price-card reveal reveal-delay-3">
+            <span class="name">Family</span>
+            <span class="price">$16.99<small>/mo</small></span>
+            <ul>
+              <li>Up to 6 accounts</li>
+              <li>Individual libraries</li>
+              <li>Parental controls</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-3" style="display: flex; flex-direction: column; gap: clamp(0.6rem, 1.2vw, 1rem); align-items: center; justify-content: center;">
+        <div class="chip"><span class="dot"></span> Or bundle it</div>
+        <h3 class="serif" style="font-style: italic; text-align: center; font-size: clamp(1.1rem, 2vw, 1.6rem); max-width: 14ch;">
+          Apple One — Music, TV+, iCloud+ &amp; more in one plan.
+        </h3>
+        <div class="phone-frame">
+          <img src="assets/appleone.png" alt="Apple One bundle pricing on iPhone"
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.4vw, 36px); display: block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ NAV ============ -->
+<nav class="nav-dots" aria-label="Slide navigation"></nav>
+<div class="progress-bar" id="progressBar" style="width: 10%;"></div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsNav = document.querySelector('.nav-dots');
+  const progressBar = document.getElementById('progressBar');
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    b.addEventListener('click', () => goTo(i));
+    dotsNav.appendChild(b);
+  });
+  const dots = Array.from(dotsNav.children);
+
+  let current = 0;
+  let wheelLock = false;
+
+  const goTo = (i) => {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides[current].scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting && e.intersectionRatio > 0.55) {
+        const idx = slides.indexOf(e.target);
+        current = idx;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        progressBar.style.width = ((idx + 1) / slides.length * 100) + '%';
+        e.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+      }
+    });
+  }, { threshold: [0.55] });
+  slides.forEach((s) => io.observe(s));
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+    else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(slides.length - 1); }
+  });
+
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (wheelLock) return;
+    if (Math.abs(e.deltaY) < 10) return;
+    wheelLock = true;
+    goTo(current + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(() => { wheelLock = false; }, 800);
+  }, { passive: false });
+
+  let touchY = 0;
+  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    const dy = touchY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) > 60) goTo(current + (dy > 0 ? 1 : -1));
+  }, { passive: true });
+
+  dots[0].classList.add('active');
+  slides[0].querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
